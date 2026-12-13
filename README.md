@@ -54,7 +54,7 @@ I followed the CRISP-DM process: business understanding, data understanding, dat
 ## Recommendations
 
 - Focus prevention resources and alerts on August and September, and on hot, windy days with dry fuel.
-- Use the Lasso regression to predict burned area, since it is the simplest model with the best test MSE. Use the logistic regression only to rank days or areas by relative risk. Neither should be used alone as an alarm.
+- Use the Lasso regression to predict burned area, since it has the lowest test MSE of the regularized models and is stable with correlated predictors.
 - Collect the variables missing from this dataset (elevation, vegetation type and density, distance to urban areas and ignition cause), which could explain far more than weather alone.
 
 ## Limitations
@@ -69,10 +69,10 @@ I followed the CRISP-DM process: business understanding, data understanding, dat
 | File | Description |
 |---|---|
 | `forest_fires_prevention_analysis.ipynb` | The full analysis notebook (code, plots, interpretations and conclusion) |
-| `forestfires.csv` | The dataset (the notebook loads it from UCI, so this is a backup copy) |
+| `forestfires.csv` | The dataset, used automatically as a backup if the UCI download fails |
+| `forestfires.names` | Description of the dataset's columns from UCI |
 | `README.md` | This file |
 
 
 
-An internet connection is required because the notebook downloads the dataset through `ucimlrepo`.
-# forest-fires-prevention
+The notebook downloads the dataset through `ucimlrepo`. If the download fails, it loads the included `forestfires.csv` instead.
